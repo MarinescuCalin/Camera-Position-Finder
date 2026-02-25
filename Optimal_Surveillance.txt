@@ -1,0 +1,99 @@
+Aici se afla outline-ul programului Optimal Surveilance?
+
+Ce este Optimal Surveilance?
+	- este o aplicatie pentru eficientizarea si maximizarea zonei de acoperire a camerolor video in functie de numarul de camere disponibile, daca este un numar fix de camere disponibile, iar daca nu este va calcula cu numarul minim de camere posibile pentru a acoperi toata zona. Daca se da un numar fix de camere disponibile si nu este suficient pentru a acoperi complet acesta va maximiza aria de acoperire a vederii camerolor incercand sa le puna cat mai eficient.
+
+Cum este structurata aplicatia?
+	Aici este o structura in forma de arbore de la meniu de start pana la final + explicatii
+	
+		Meniu deschidere selectare intre:
+		-Mod automat
+			-deschidere interfata pentru a insera multiple planuri de cladiri
+			-interfata pentru a camere unde ai de ales intre:
+				-specificat manual numarul si modelul de camere
+				-ales din lista (dai tick la cutii) si zis numarul pentru camere
+				-nu se specifica un numar/model de camera deoarece dorim sa faca nr minim
+				
+				
+					--dupa ce se selecteaza toate cele necesare programul va rula si va calcula pozitiile optime
+					--acesta va intoarce schema(blueprinturile) date cu poztiile camerelor si o legenda pentru fiecare camera ce model este.
+			
+		-Mod manual
+			-se da upload la blueprinturi
+				-- apare blueprint si in real time programul ruleaza. In dreapta este un meniu pentru a selecta ce tip de camera de supraveghere dorim. dupa ce selectezi camera aceasta apare in mana ta si poate sa fie drag and dropped pana pe blueprint. pe blueprint ea are optiunea sa ii fie selectata orientarea. in functie de orientare se muta filed of viewul. Blueprintul este rosu iar unde este o zona acoperita de o camera se va face verde. ( vezi model: hamina wireless).
+			
+			
+	Este necesara implementarea unei baze de date cu camere de supraveghere de pe piata. Ne trebuie modelul si ce zona acopera(fov + distanta). Pentru moment vom lua cele mai populare 30 de camere de supraveghere de pe piata.		
+			
+	Descriere mod automat:
+		-Programul va primi datele de input (ori complet ori partial ori nu va primi si in functie de input isi va apdata modul de gandire)
+		-Programul va citi blueprintul/ schema camerei/ a cladirii/ a curtii.
+		-Programul va interpreta imaginea jpg si va gasi parametrii de disntata, mapand astfel camera in fucntie de imaginea uploadata.
+		-Programul va rula cel mai optim si rapid algoritm de gasire locuri optim de amplasare pentru acoperirea totala cu numar infinit de camere (cu camera specificata)
+		-Programul va rula acest algoritm pentru resure limitate (adk pentru cazul in care primim date de input complete)
+		-Programul va returna ca ooutput o imagine cu pozitiile camerelor pe schema cladirii pentur cea mai optima amplasare
+		-Programul trebuie sa faca si o analiza cost-effective in sensul in care daca este necesara cumpararea inca unei camere epntru a acoperi o zona de interes mic(EX: colt) acesta nu va mai aplasa o camera.
+		
+	
+
+
+Cum merge algoritmul?
+	Algoritmul automat calculeaza peretii in functie de grosimea si intensitatea culorii(foarte diferit de cele din jur)
+	Vede toti peretii facand exceptie pe usi si geam, camerele ne putand fii montate pe ele. Le marcheaza ca atare si ia in cosiderare ca o camera poate vedea prin ele. Marcheaza cu un heatmap unde vede camera. rangeul optim fiind verde iar dupa spre finalul blueprintului devenind rosu. ia in considerare limtiarile de spatiu la heatmap.
+	Vreau dupa camerele sa fie montate pe peretii identificati si zonele in care vad marcate cum s-a mentionat mai sus.
+	Se calculeaza optimul pe baza constrangerilor si capabilitatilor camerelor. se aplica un algoritm de tip greedy. 
+	trebuie sa fie implementate si constrangeri pentru pozitionarea camerelor. ele trebuie montate pe pereti, pe partea catre casa, pe muchia peretelui din interiorul casei. Cum ne dam seama care este interiorul? interiorul este dat de spatiul determinat de cele mai exterioare bucati de perete
+	Trebuie avut grija sa nu se ia in considerare scrisul, trebuie sa implementam un tool care identifica scris dintr-o imagine(sau dat import) iar in zonele in care apare text vor fi ignorate.
+	trebuie luata in considerare obturarea data de pereti si la calculul pozitiilor si numarului de camere. un alt sfat important este ca in general amplasarea in colturi, sau aproape de colturi este in general benefica. identifica colturile ca imbinarea(intersectia) a doi pereti. incepe calculul pentru  procesarea de fov-uri si zone acoperite cu amplasarea pornind din colturi a camerelor. si dupa te indepartezi de colturi
+	
+	Outputul va fi o imagine mai mica scalata ca sa incapa pe ecran iar pe ea vor fi marcate zonele de vedere a camerelor si vor fi afisate camerele unde sunt montate pe imagine + orintarea lor
+	
+
+	
+	
+	Meniu deschidere
+├── Mod automat
+│   ├── Deschidere interfață pentru a insera multiple planuri de clădiri
+│   ├── Interfață pentru camere (configurare)
+│   │   ├── Specificare manuală număr și model de camere
+│   │   ├── Alegere din listă (tick la cutii + număr de camere)
+│   │   └── Fără specificare număr/model (calcul automat număr minim)
+│   ├── Rulare program pentru calculul pozițiilor optime
+│   └── Rezultat:
+│       ├── Blueprint-uri cu pozițiile camerelor
+│       └── Legendă: pentru fiecare cameră se indică modelul
+└── Mod manual
+    ├── Upload blueprint-uri
+    └── Interfață plasare manuală camere
+        ├── Blueprint afișat, programul rulează în timp real
+        ├── Meniu în dreapta pentru selectarea tipului de cameră
+        ├── Camera selectată apare „în mână” (drag & drop pe blueprint)
+        ├── Selectare orientare cameră → se actualizează field of view
+        └── Colorare:
+            ├── Roșu = zonă neacoperită
+            └── Verde = zonă acoperită de o cameră (stil Hamina Wireless)
+
+
+Update1:
+	Vreau ca programul sa recunoasca peretii, deoarece camerele pot fi montate pe pereti. totodata vreau ca programul sa recunoasca daca schema/blueprintul este pentru interiorul unei cladiri sau pentru curte. vreau sa ia in considerare toate aceste chestii. Vreau sa ia in considerare peretii atat la amplasare ca si constangere dar si ca obstructionare  a vederii, deoarece camerele nu pot vedea prin pereti. Vreau sa fie o analiza cost efective. Programul vreau sa marcheze intr-o culoare mai pronuntata campul de vedere al camerelor. unde camerel nu bat va fi rosu
+	
+	
+notite: (	
+	fa un outline clar pentru ce vede fiecare camera. marcheaza fiecare camera in interiorul camerei lipit de
+  perete pentru ca asa vor fi puse. totodata tot nu ai rezolvat problema cu imaginea de output: este prea
+  mare. vreau sa fie mai mica si sa se vada iconitile pentru camere web. marcheaza zona vazuta de fiecare
+  camrea cu o hasurare verde. totodata vreau sa faci distincita intre perete si scrisul din interiorul unui
+  blueprint
+1.vreau ca imaginea de ouput sa fie mai mica, nu cropped asa cum ai facut tu 2.vreau sa apara pozitia
+  camerelor cat si orientarea lor, deoarece nu se vede momentan. 3. vreu ca fovul sa fie mai bine pronuntat
+
+vreau ca peretii sa fie recunoscuti din imaginea uploadata de blueprint. Totodata ca user interface si
+  animatii vreau ca aplicatia sa semene cu hamina planner, cauta pe net siteul lor, modele de rulare si fa
+  ceva asemanator.
+
+in primul rand. ai grija cand citesti peretii sa nu iei in considerare scrisul care se pune in general la
+  blueprinturi care marcheaza spatiile(denumirea spatiului). totodata ia in cosiderare usile. care se inchdi.
+  totodata vreau ca imaginea de output sa fie mai mica astfel incat sa incapa pe ecran fara a da scoll, fa
+  asta in functie de rezolutia si marimea ecranului fiecarui dispozitiv de pe care se ruleaza aplicatia.
+
+)

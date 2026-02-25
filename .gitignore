@@ -1,0 +1,31 @@
+node_modules/
+build/
+dist/
+release/
+out/
+squashfs-root/
+
+# Build caches and logs
+.cache/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Packaged artifacts
+*.asar
+*.dmg
+*.exe
+*.AppImage
+*.snap
+*.deb
+*.rpm
+*.tgz

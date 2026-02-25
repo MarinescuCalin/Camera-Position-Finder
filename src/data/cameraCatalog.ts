@@ -1,0 +1,335 @@
+import { CameraModel } from "../types";
+
+// 30 popular / representative surveillance cameras with approximate specs.
+export const cameraCatalog: CameraModel[] = [
+  {
+    id: "axis-p3265-lv",
+    name: "Axis P3265-LV",
+    vendor: "Axis",
+    category: "dome",
+    fov: 100,
+    range: 700,
+    resolution: "4MP dome",
+    price: 599,
+    color: "#5bf0d0"
+  },
+  {
+    id: "axis-m4216-lv",
+    name: "Axis M4216-LV",
+    vendor: "Axis",
+    category: "dome",
+    fov: 110,
+    range: 400,
+    resolution: "4MP varifocal",
+    price: 399,
+    color: "#7dd3ff"
+  },
+  {
+    id: "hikvision-2387g2-l",
+    name: "Hikvision DS-2CD2387G2-L",
+    vendor: "Hikvision",
+    category: "turret",
+    fov: 125,
+    range: 650,
+    resolution: "8MP ColorVu",
+    price: 349,
+    color: "#ffa65c"
+  },
+  {
+    id: "hikvision-2de4-ptz",
+    name: "Hikvision DS-2DE4225IW-DE",
+    vendor: "Hikvision",
+    category: "ptz",
+    fov: 90,
+    range: 550,
+    resolution: "2MP PTZ",
+    price: 699,
+    color: "#c8a7ff"
+  },
+  {
+    id: "dahua-n45dj62",
+    name: "Dahua N45DJ62",
+    vendor: "Dahua",
+    category: "turret",
+    fov: 104,
+    range: 700,
+    resolution: "5MP Starlight",
+    price: 329,
+    color: "#6cff92"
+  },
+  {
+    id: "dahua-sd6ce-ptz",
+    name: "Dahua SD6CE445XB-HNR",
+    vendor: "Dahua",
+    category: "ptz",
+    fov: 120,
+    range: 320,
+    resolution: "4MP PTZ",
+    price: 1199,
+    color: "#ff8fb1"
+  },
+  {
+    id: "reolink-810a",
+    name: "Reolink 810A",
+    vendor: "Reolink",
+    category: "bullet",
+    fov: 87,
+    range: 400,
+    resolution: "4K PoE",
+    price: 149,
+    color: "#b3f07e"
+  },
+  {
+    id: "reolink-duo-2",
+    name: "Reolink Duo 2",
+    vendor: "Reolink",
+    category: "bullet",
+    fov: 180,
+    range: 350,
+    resolution: "4K dual-lens",
+    price: 219,
+    color: "#f2d95c"
+  },
+  {
+    id: "reolink-trackmix",
+    name: "Reolink TrackMix",
+    vendor: "Reolink",
+    category: "ptz",
+    fov: 170,
+    range: 700,
+    resolution: "4K dual-view PTZ",
+    price: 279,
+    color: "#9ad5ff"
+  },
+  {
+    id: "ubiquiti-g4-pro",
+    name: "Ubiquiti G4 Pro",
+    vendor: "Ubiquiti",
+    category: "bullet",
+    fov: 110,
+    range: 500,
+    resolution: "4K UniFi",
+    price: 449,
+    color: "#ffb88c"
+  },
+  {
+    id: "ubiquiti-g5-flex",
+    name: "Ubiquiti G5 Flex",
+    vendor: "Ubiquiti",
+    category: "mini",
+    fov: 87,
+    range: 350,
+    resolution: "3MP mini",
+    price: 129,
+    color: "#5bf0d0"
+  },
+  {
+    id: "arlo-pro-5",
+    name: "Arlo Pro 5",
+    vendor: "Arlo",
+    category: "bullet",
+    fov: 160,
+    range: 580,
+    resolution: "2K wireless",
+    price: 249,
+    color: "#7dd3ff"
+  },
+  {
+    id: "arlo-ultra-2",
+    name: "Arlo Ultra 2",
+    vendor: "Arlo",
+    category: "bullet",
+    fov: 180,
+    range: 400,
+    resolution: "4K wireless",
+    price: 349,
+    color: "#ffa65c"
+  },
+  {
+    id: "ezviz-c8w",
+    name: "Ezviz C8W",
+    vendor: "Ezviz",
+    category: "ptz",
+    fov: 360,
+    range: 320,
+    resolution: "4MP PT",
+    price: 149,
+    color: "#c8a7ff"
+  },
+  {
+    id: "ezviz-eb3",
+    name: "Ezviz EB3",
+    vendor: "Ezviz",
+    category: "bullet",
+    fov: 120,
+    range: 700,
+    resolution: "3MP battery",
+    price: 99,
+    color: "#6cff92"
+  },
+  {
+    id: "annke-cz400",
+    name: "Annke CZ400",
+    vendor: "Annke",
+    category: "ptz",
+    fov: 100,
+    range: 650,
+    resolution: "4MP PT",
+    price: 189,
+    color: "#ff8fb1"
+  },
+  {
+    id: "lorex-e893dd",
+    name: "Lorex E893DD",
+    vendor: "Lorex",
+    category: "bullet",
+    fov: 108,
+    range: 480,
+    resolution: "4K PoE",
+    price: 279,
+    color: "#b3f07e"
+  },
+  {
+    id: "lorex-f863db",
+    name: "Lorex F863DB",
+    vendor: "Lorex",
+    category: "fisheye",
+    fov: 360,
+    range: 350,
+    resolution: "8MP fisheye",
+    price: 399,
+    color: "#f2d95c"
+  },
+  {
+    id: "swann-enforcer-4k",
+    name: "Swann Enforcer 4K",
+    vendor: "Swann",
+    category: "bullet",
+    fov: 90,
+    range: 750,
+    resolution: "4K deterrence",
+    price: 199,
+    color: "#9ad5ff"
+  },
+  {
+    id: "hikvision-colorvu",
+    name: "Hikvision ColorVu 2.8mm",
+    vendor: "Hikvision",
+    category: "bullet",
+    fov: 100,
+    range: 700,
+    resolution: "4MP ColorVu",
+    price: 259,
+    color: "#ffb88c"
+  },
+  {
+    id: "dahua-tioc",
+    name: "Dahua TiOC 2",
+    vendor: "Dahua",
+    category: "bullet",
+    fov: 98,
+    range: 400,
+    resolution: "5MP active deterrence",
+    price: 229,
+    color: "#5bf0d0"
+  },
+  {
+    id: "dahua-imou-cruiser",
+    name: "Dahua Imou Cruiser",
+    vendor: "Dahua",
+    category: "ptz",
+    fov: 360,
+    range: 310,
+    resolution: "4MP Wi-Fi PT",
+    price: 89,
+    color: "#7dd3ff"
+  },
+  {
+    id: "axis-q6315-le",
+    name: "Axis Q6315-LE",
+    vendor: "Axis",
+    category: "ptz",
+    fov: 63,
+    range: 750,
+    resolution: "HD long-range PTZ",
+    price: 3399,
+    color: "#ffa65c"
+  },
+  {
+    id: "bosch-autodome-7000",
+    name: "Bosch AUTODOME 7000i",
+    vendor: "Bosch",
+    category: "ptz",
+    fov: 110,
+    range: 700,
+    resolution: "HD PTZ",
+    price: 2699,
+    color: "#c8a7ff"
+  },
+  {
+    id: "hanwha-pno-9080r",
+    name: "Hanwha PNO-9080R",
+    vendor: "Hanwha",
+    category: "bullet",
+    fov: 112,
+    range: 550,
+    resolution: "4K Wisenet",
+    price: 1399,
+    color: "#6cff92"
+  },
+  {
+    id: "hanwha-xnd-6080",
+    name: "Hanwha XND-6080",
+    vendor: "Hanwha",
+    category: "dome",
+    fov: 109,
+    range: 400,
+    resolution: "2MP dome",
+    price: 499,
+    color: "#ff8fb1"
+  },
+  {
+    id: "uniview-ipc2325",
+    name: "Uniview IPC2325EBR5-DPZ",
+    vendor: "Uniview",
+    category: "bullet",
+    fov: 103,
+    range: 650,
+    resolution: "5MP varifocal",
+    price: 219,
+    color: "#b3f07e"
+  },
+  {
+    id: "uniview-fisheye",
+    name: "Uniview IPC868ER-VF18",
+    vendor: "Uniview",
+    category: "fisheye",
+    fov: 360,
+    range: 580,
+    resolution: "12MP fisheye",
+    price: 299,
+    color: "#f2d95c"
+  },
+  {
+    id: "hikvision-panorama",
+    name: "Hikvision DS-2CD2T87G2-L",
+    vendor: "Hikvision",
+    category: "bullet",
+    fov: 180,
+    range: 410,
+    resolution: "8MP panoramic",
+    price: 329,
+    color: "#9ad5ff"
+  },
+  {
+    id: "dahua-multi-sensor",
+    name: "Dahua Multi-Sensor",
+    vendor: "Dahua",
+    category: "multi-sensor",
+    fov: 180,
+    range: 580,
+    resolution: "8MP panoramic",
+    price: 899,
+    color: "#ffb88c"
+  }
+];
